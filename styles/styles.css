@@ -258,8 +258,15 @@ footer > ul > li > a:visited{
     color: #f00;
 }
 
-/* Hide events mobile */
+/* Hide nav mobile */
+#nav-mobile{
+    display:none;
+}
 
+/* Hide events mobile */
+.events > .events-block >.events-img-desktop{
+        display:none;
+}
 
 /** ********************** **/
 /** End of Desktop Section **/
@@ -273,6 +280,84 @@ footer > ul > li > a:visited{
 /* if the width of screen is 640px and below (aka 40rem x 16px) */
 @media screen and (max-width: 40rem ) {
     
+    nav{
+        display:none;
+    }
+
+    #nav-mobile{
+        grid-column: full-start/full-end;
+        display:flex;
+        height:4rem;
+        justify-content: space-around;
+        align-items: center;
+    }
+
+    header{
+        display: grid;
+        grid-column: full-start/full-end;
+    }
+
+    .imgcontainer{
+        padding:0;
+    }
+
+    header > div{
+        display: block;
+        width: auto;
+        height: auto;
+        padding: 2rem 1rem;
+    }
+
+    header > div > h1{
+        padding-bottom: 2rem;
+    }
+
+    header> div > h2{
+        padding-bottom: 1.5rem;
+    }
+
+    .events{
+        display:grid;
+        grid-column: full-start/full-end;
+    }
+
+    .events > .events-block{
+        display: flex;
+        flex-direction: column;
+        border: none;
+    }
+
+    .events > .events-block >.events-text{
+        display:flex;
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .events > .events-block:nth-child(2),
+    .events > .events-block:last-child{
+        padding-top: 3rem;
+    }
+    
+    .events > .events-block:last-child{
+        background-color: var(--white);
+    }
+
+    .events > .events-block >.events-text > h3{
+        padding-top: 1.5rem;
+    }
+
+    footer{
+        font-size: small;
+        padding-top: 1.5rem;
+    }
+
+    footer ul{
+        display: none;
+    }
+
+    footer p{
+        padding: 1rem 0;
+    }
 
 }
 
