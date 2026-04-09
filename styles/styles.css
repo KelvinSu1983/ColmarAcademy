@@ -11,6 +11,8 @@
 :root{
     --white: #fff;
     --main-link-color:#484848;
+    --gray:#d8d8d8;
+    --lightgray: rgb(234,235,236);
 }
 
 html{
@@ -95,14 +97,22 @@ nav > a{
 
 
 /* Set up navigation links' styles */
-/* TODO: Create hover effects*/
+nav a {
+    display: inline-block;          /*changed display to inline-block for scale effect to work */
+    transition: transform 0.2s;
+}
+
+nav a:hover{
+    color:#3434c6;
+    transform:scale(1.2);
+}
 
 /* Set up header area */
 header{
     display: flex;                  /* Enable flexbox layout  */
     align-items: center;            /* Centers content vertically */
     justify-content: center;        /* Center content horizontally */
-    background-color: #d8d8d8;    /* Set the bkgnd colour */  
+    background-color: var(--gray);    /* Set the bkgnd colour */  
 }
 
 .imgcontainer{
@@ -140,7 +150,9 @@ header div > a{
 }
 
 /* hover effect for call to action link */
-/* TODO: hover effect for cta button */
+header>div>a:hover{
+    background-color:#3434c6;
+}
 
 /* Set up practice section */
 
@@ -190,7 +202,7 @@ header div > a{
 }
 
 .events .events-block:last-child{
-    background-color: #d8d8d8;
+    background-color: var(--gray);
 }
 
 .events .events-block{
@@ -268,11 +280,153 @@ footer > ul > li > a:visited{
         display:none;
 }
 
+/*Set up learning section */
+
+.media-container{
+    overflow:hidden
+}
+
+.media-container img, .media-container video{
+    display:block;
+    width:100%;
+}
+
+/* sets top&bot padding and gray background to match specs at 32px */
+#courses-section{
+    padding:2rem 3.5rem;
+    background-color:var(--lightgray);  /*bg color extracted from specs in paint */
+}
+
+/* Adopting flex instead of grid layout */
+.courses-row{
+    display:flex;
+    }
+
+/* individual adjustments to meet specs for Start learning h2 */
+#courses-section>h2{
+    padding-bottom: 1rem;
+    text-align: center;
+    font-weight: bold;
+    font-size: 2rem;
+}
+
+.course{
+    flex-basis:33%;
+    margin:1rem;
+    background-color: var(--white);
+}
+
+.course .text-content{
+    padding:1rem 1rem 1.5rem 1rem;
+}
+
+.course h3{
+    font-size:1.3rem;
+    font-weight: bold;
+    padding-bottom:0.5rem;
+}
+
+.course h4{
+    padding-bottom:0.5rem;
+    font-weight: lighter;
+    color:var(--main-link-color);
+}
+
+.course p{
+    color:var(--main-link-color);
+}
+
+/*Set up thesis section */
+
+#thesis-section{
+    padding:2rem 0;
+}
+
+#thesis-section>h2{
+    padding-bottom: 1rem;
+    text-align: center;
+    font-weight: bold;
+    font-size: 2rem;
+}
+
+#thesis-section.main-content{
+    padding-bottom:0;
+}
+
+#thesis-section h3{
+    padding:0.5rem 0;
+}
+
+.flex-content{
+    display:flex;
+    padding:0 1.5rem;
+}
+
+.flex-content .main-content{
+    width: 60%;
+    padding: 2rem 1.5rem 2rem 0;
+    border-right: 1px solid var(--white);
+}
+
+.flex-content .supporting-content{
+    display:flex;
+    flex-direction: column;
+    width:40%;
+    padding:2rem 0;
+}
+
+.content-image-box{
+    display:flex;
+    padding:1rem;
+    border-bottom:1px solid var(--white);
+}
+
+.content-image-box:first-child{
+    background-color: var(--lightgray);
+}
+
+.content-image-box:first-child{
+    padding-top:0;
+}
+
+.content-image-box:first-child img{
+    margin-top:1rem;
+}
+
+.content-image-box:last-child{
+    padding-bottom:0;
+    border-bottom:none;
+}
+
+.content-image-box .media-container{
+    width:35%;
+    height:auto;
+}
+
+.content-image-box .text-content{
+    display:flex;
+    flex-direction: column;
+    justify-content: center;
+    width:65%;
+    padding:0 0.75rem 0 1rem;
+}
+
+.content-image-box h4{
+    padding-bottom:0.5rem;
+    font-size:1.25rem;
+    font-weight:bold;
+}
+
+.content-image-box p{
+    padding-bottom:0.5rem;
+}
+
+.content-image-box .mobile{
+    display:none;
+}
 /** ********************** **/
 /** End of Desktop Section **/
 
-
-/* TODO */
 
 /** Start of Mobile Section **/
 /** *********************** **/
@@ -361,5 +515,70 @@ footer > ul > li > a:visited{
 
 }
 
+/* if the width of screen is 768px and below (aka 48rem x 16px) */
+@media screen and (max-width: 48rem) {
+    #courses-section{
+        padding:2rem 1rem;
+        background-color: inherit;
+    }
+
+    .courses-row{
+    flex-direction: column;
+    }
+
+    .course{
+        margin: 0.25rem 0;
+    }
+
+    .course .text-content{
+        background-color: rgb(216,216,216);
+    }
+
+    .course h3{
+        padding-bottom: 0;
+    }
+
+    .course .media-container, .course h4, .course p{
+        display:none;
+    }
+}
+
+/* if the width of screen is 896px and below (aka 56rem x 16px) */
+@media screen and (max-width: 56rem) {
+    
+    #thesis-section .main-content h3, 
+    #thesis-section .main-content p,
+    #thesis-section .supporting-content{
+        display:none;
+    }
+
+    #thesis-section{
+        padding-bottom: 1.5rem;
+    }
+
+    #thesis-section .main-content{
+        width: 100%;
+        padding: 0;
+        margin-right: 0;
+    }
+
+    .content-image-box .desktop{
+        display:none;
+    }
+
+    .content-image-box .mobile{
+        display:block;
+    }
+
+    .content-image-box .media-container{
+        padding-left:0;
+        border-bottom:none;
+    }
+
+    .content-image-box .media-container{
+        width:100%;
+    }
+}
+    
 /* *********************** */
 /** End of Mobile Section **/
