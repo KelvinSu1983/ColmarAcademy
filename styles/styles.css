@@ -159,6 +159,7 @@ header>div>a:hover{
     display: flex;                  /* Enable flexbox layout  */
     justify-content: flex-start;    /* Align content to the top */
     flex-direction: column;
+    grid-column: full-start / center-end;
 }
 
 .practice > .imgcontainer > img{
@@ -191,9 +192,10 @@ header>div>a:hover{
 
 .events{
     display: grid;
-    grid-template-rows: repeat(3, min-content);
+    /* grid-template-rows: repeat(3, min-content); */
     border-left: 1px solid #e7e7e7;
-
+    /* align-content: start; */
+    grid-column: center-start / full-end;
 }
 
 .events .events-block:first-child{
@@ -539,6 +541,14 @@ footer > ul > li > a:visited{
 
     .course .media-container, .course h4, .course p{
         display:none;
+    }
+
+    .events{
+        display:none;
+    }
+    
+    .practice{
+        display: none;
     }
 }
 
